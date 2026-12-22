@@ -1,4 +1,4 @@
-"""Entrypoint for the Good Girl inspired perfumery bounty. Writes the recipe to entry.txt."""
+"""Entrypoint for the Good Girl perfumery bounty. Writes the recipe to entry.txt."""
 
 from pathlib import Path
 import os
