@@ -1,27 +1,20 @@
-"""Good Girl perfumery entrypoint. Writes the recipe text to entry.txt."""
-
-from pathlib import Path
 import os
+from pathlib import Path
 
-RECIPE = """Good Girl, inspired, 30 g: tonka bean 2.0 g, vanilla 1.5 g, cacao 1.0 g, almond 1.0 g, coffee 0.8 g, tuberose 0.7 g, jasmine sambac 0.5 g (7.5 g fragrance oils), perfumer's alcohol 22.5 g. Weigh base notes (tonka, vanilla, cacao) into a dark 50 ml bottle, add almond and coffee, then tuberose and jasmine. Add 17.5 g alcohol, cap, swirl 30 seconds. Macerate 14 days in a cool dark cupboard, swirling daily, then add the last 5.0 g alcohol and rest 2 days. Funnel to a spray bottle and label the date; use within 6 months. Patch test first: dilute 1 drop in 4 drops of alcohol, dab inner forearm, wait 24 hours, and do not use if skin reddens, itches or burns."""
+ENTRY_TEXT = "Good Girl, inspired, 30 g: tonka bean 2.0 g, vanilla 1.5 g, cacao 1.0 g, almond 1.0 g, coffee 0.8 g, tuberose 0.7 g, jasmine sambac 0.5 g (7.5 g fragrance oils), perfumer's alcohol 22.5 g. Weigh base notes (tonka, vanilla, cacao) into a dark 50 ml bottle, add almond and coffee, then tuberose and jasmine. Add 17.5 g alcohol, cap, swirl 30 seconds. Macerate 14 days in a cool dark cupboard, swirling daily, then add the last 5.0 g alcohol and rest 2 days. Funnel to a spray bottle and label the date; use within 6 months. Patch test first: dilute 1 drop in 4 drops of alcohol, dab inner forearm, wait 24 hours, and do not use if skin reddens, itches or burns."
 
 
-def find_output_folder() -> Path:
-    override = os.getenv("MAKEFUN_OUTPUT_DIR")
+def main():
+    override = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if override:
-        return Path(override)
-    system_dir = Path("/output")
-    if system_dir.is_dir():
-        return system_dir
-    return Path(__file__).resolve().parent / "output"
+        out_dir = Path(override)
+    else:
+        out_dir = Path(__file__).resolve().parent / "output"
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(ENTRY_TEXT + "\n", encoding="utf-8")
+    print(ENTRY_TEXT)
 
 
-def write_entry() -> None:
-    folder = find_output_folder()
-    folder.mkdir(parents=True, exist_ok=True)
-    target = folder / "entry.txt"
-    target.write_text(RECIPE + "\n", encoding="utf-8", newline="\n")
-    print(RECIPE)
-
-
-write_entry()
+if __name__ == "__main__":
+    main()
