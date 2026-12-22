@@ -18,3 +18,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# Entry text written for the Good Girl perfumery bounty.
